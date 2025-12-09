@@ -1,65 +1,236 @@
 import Image from "next/image";
 
+const truseds = [
+  "/images/facebook.svg",
+  "/images/google.svg",
+  "/images/tiktok.svg",
+  "/images/instagram.svg",
+  "/images/x.svg",
+];
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+      <section class="@container">
+        <div class="flex flex-col gap-6 px-4 py-8 @[480px]:gap-8 @[864px]:flex-row @[864px]:items-center">
+          <div
+            class="w-full bg-slate-100 dark:bg-slate-800 bg-center bg-no-repeat aspect-[4/3] bg-cover rounded-2xl overflow-hidden shadow-sm @[864px]:w-1/2 order-first @[864px]:order-last"
+            data-alt="Abstract 3D illustration of floating data blocks and graphs in blue and teal colors"
+            style={{
+              backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuD8g0ldDMEb1RIicXYoMGBu8dzI68g4IhuE5mlF3eBXM5FJFGVjzaf1_ixewHKdJt9vwofaw253PAD2EqwU7t_-6HqyIQLAICqDfSa-MlZQ3rrnXarcDH19e6m05yGQEArLZOujibvXjHvGSzwBGrT76U2FF-sCNio1glCornHQg2Sf4qcGJBnPHLINz1iHiT_m_Q1pDkxIfrQ6_mCAHBAcXGbcjufAqCSf5uoh4hnyicFlnvMKBlDf2vn7iJuplppYbDa--XcntCU")`,
+            }}
+          >
+            <div class="w-full h-full bg-gradient-to-t from-background-light/50 to-transparent dark:from-background-dark/50"></div>
+          </div>
+          <div class="flex flex-col gap-6 @[864px]:w-1/2 @[864px]:pl-8">
+            <div class="flex flex-col gap-3 text-right">
+              <div class="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary border border-primary/20">
+                <span>امنیت در سطح بانکی</span>
+              </div>
+              <h1 class="text-slate-900 dark:text-white text-4xl font-black leading-[1.3] tracking-[-0.033em] @[480px]:text-5xl">
+                تبدیل داده‌ها به <span class="text-primary">رشد کسب‌وکار</span>
+              </h1>
+              <h2 class="text-slate-500 dark:text-slate-400 text-base font-normal leading-relaxed">
+                دیتالیست داده‌های خام کسب‌وکار شما را جمع‌آوری، پردازش و تحلیل
+                می‌کند تا راه‌حل‌های عملی برای بهبود ارائه دهد.
+              </h2>
+            </div>
+            <div class="flex flex-col gap-3">
+              <button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-primary hover:bg-primary/90 transition-colors text-white text-base font-bold leading-normal tracking-[0.015em] shadow-lg shadow-primary/25 active:scale-[0.98] transition-transform">
+                <span class="truncate">کشف راه‌حل‌ها</span>
+              </button>
+              <p class="text-center text-xs text-slate-400 dark:text-slate-500">
+                بدون نیاز به کارت اعتباری برای دوره آزمایشی ۱۴ روزه.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white dark:bg-gray-800/50 py-10 border-y border-gray-100 dark:border-gray-800">
+        <div class="px-4">
+          <p class="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 mb-6">
+            مورد اعتماد تیم‌های پیشرو در صنعت
+          </p>
+          <div class="grid grid-cols-3 gap-6 items-center justify-items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
+            {truseds.map((t) => (
+              <div className="relative h-15 aspect-video">
+                <Image src={t} fill alt="trused brand logo" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="mt-8">
+        <div class="px-4 pb-3 pt-5 flex justify-between items-end">
+          <h2 class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">
+            ارزش‌های اصلی ما
+          </h2>
+          <button class="text-primary text-sm font-semibold cursor-pointer hover:underline">
+            مشاهده همه
+          </button>
+        </div>
+      </section>
+      <section class="w-full">
+        <div class="flex overflow-x-auto no-scrollbar lg:grid lg:grid-cols-3 pb-6 px-4 gap-4 snap-x snap-mandatory">
+          <div class="snap-center shrink-0 flex flex-col gap-4 rounded-xl w-[260px] lg:w-full bg-white dark:bg-gray-800 p-4 border border-slate-100 dark:border-gray-700 shadow-sm text-right hover:shadow-md transition-shadow">
+            <div>
+              <p class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">
+                تحلیل هوشمند
+              </p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-normal">
+                تحلیل لحظه‌ای معیارهای کلیدی عملکرد شما.
+              </p>
+            </div>
+          </div>
+          <div class="snap-center shrink-0 flex flex-col gap-4 rounded-xl w-[260px] lg:w-full bg-white dark:bg-gray-800 p-4 border border-slate-100 dark:border-gray-700 shadow-sm text-right hover:shadow-md transition-shadow">
+            <div>
+              <p class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">
+                پردازش امن
+              </p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-normal">
+                رمزنگاری و امنیت در سطح بانکی برای داده‌های شما.
+              </p>
+            </div>
+          </div>
+          <div class="snap-center shrink-0 flex flex-col gap-4 rounded-xl w-[260px] lg:w-full bg-white dark:bg-gray-800 p-4 border border-slate-100 dark:border-gray-700 shadow-sm text-right hover:shadow-md transition-shadow">
+            <div>
+              <p class="text-slate-900 dark:text-white text-lg font-bold leading-tight mb-1">
+                استراتژی‌های رشد
+              </p>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-normal">
+                بینش‌های عملی متناسب برای بهبود سریع.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mt-4 bg-white dark:bg-gray-900 py-8">
+        <h2 class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-6 text-right border-b border-gray-100 dark:border-gray-800 mx-4 mb-6">
+          چگونه کار می‌کند
+        </h2>
+        <div class="px-4 pb-4 text-right">
+          <div class="relative flex flex-col gap-0">
+            <div class="absolute right-[27px] top-6 bottom-6 w-0.5 bg-slate-200 dark:bg-slate-800 -z-10"></div>
+            <div class="flex gap-4 pb-10 flex-row-reverse group">
+              <div class="flex-none">
+                <div class="w-14 h-14 rounded-full bg-primary border-2 border-primary group-hover:scale-110 transition-transform flex items-center justify-center z-10 shadow-sm"></div>
+              </div>
+              <div class="pt-2 flex-grow">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                  ۱. جمع‌آوری داده‌ها
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  منابع داده خود را به صورت ایمن متصل کنید. ما از بیش از ۵۰
+                  ادغام پشتیبانی می‌کنیم.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4 pb-10 flex-row-reverse group">
+              <div class="flex-none">
+                <div class="w-14 h-14 rounded-full bg-primary border-2 border-primary group-hover:scale-110 transition-transform flex items-center justify-center z-10 shadow-sm"></div>
+              </div>
+              <div class="pt-2 flex-grow">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                  ۲. پردازش و تحلیل
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  موتور هوش مصنوعی ما داده‌های خام را پاکسازی کرده و الگوهای
+                  کلیدی را شناسایی می‌کند.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4 flex-row-reverse group">
+              <div class="flex-none">
+                <div class="w-14 h-14 rounded-full  border-2 bg-primary border-primary group-hover:scale-110 transition-transform flex items-center justify-center z-10 shadow-sm"></div>
+              </div>
+              <div class="pt-2 flex-grow">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary transition-colors">
+                  ۳. بهبود کسب‌وکار
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  یک نقشه راه متناسب برای بهینه‌سازی عملیات و درآمد دریافت کنید.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-slate-50 dark:bg-slate-800/30 py-12 px-4 border-y border-gray-100 dark:border-gray-700/50">
+        <div class="text-center mb-8">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+            نظرات مشتریان ما
+          </h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            ببینید دیگران درباره دیتالیست چه می‌گویند
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div class="flex flex-col gap-4">
+          <div  class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-3 ">
+              <div class="w-10 h-10 bg-slate-200 dark:bg-slate-600 rounded-full flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-slate-400">
+                  person
+                </span>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-sm text-slate-900 dark:text-white">
+                  سارا احمدی
+                </div>
+                <div class="text-xs text-slate-500">
+                  مدیر بازاریابی، شرکت تکفا
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 text-right leading-relaxed">
+              "دیتالیست به ما کمک کرد تا داده‌های پراکنده خود را یکپارچه کنیم.
+              گزارش‌های تحلیلی آنها دیدگاه ما را نسبت به مشتریان کاملاً تغییر
+              داد."
+            </p>
+          </div>
+          <div class="bg-white dark:bg-gray-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-3 ">
+              <div class="w-10 h-10 bg-slate-200 dark:bg-slate-600 rounded-full flex items-center justify-center overflow-hidden">
+                <span class="material-symbols-outlined text-slate-400">
+                  person
+                </span>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-sm text-slate-900 dark:text-white">
+                  علی رضایی
+                </div>
+                <div class="text-xs text-slate-500">
+                  مدیر عامل، استارتاپ نوا
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 text-right leading-relaxed">
+              "امنیت داده‌ها برای ما اولویت اول بود و دیتالیست با استانداردهای
+              بانکی خود خیال ما را راحت کرد. پشتیبانی عالی و حرفه‌ای."
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
+      <section class="p-4 py-10">
+        <div class="bg-primary rounded-2xl p-8 text-center text-white flex flex-col gap-6 relative overflow-hidden shadow-xl shadow-primary/20">
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+          <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+          <h2 class="text-2xl font-bold relative z-10">
+            آماده بهینه‌سازی هستید؟
+          </h2>
+          <p class="text-white/80 relative z-10">
+            به هزاران کسب‌وکاری که امروز تصمیمات مبتنی بر داده می‌گیرند
+            بپیوندید.
+          </p>
+          <button class="relative z-10 bg-white text-primary font-bold h-12 rounded-xl px-6 w-full shadow-lg hover:bg-slate-50 transition-colors active:scale-[0.98]">
+            شروع دوره آزمایشی رایگان
+          </button>
+        </div>
+      </section>
+      <div class="fixed bottom-4 left-4 z-40">
+        <button class="w-14 h-14 bg-primary text-white rounded-full shadow-xl shadow-primary/40 flex items-center justify-center hover:scale-105 transition-transform active:scale-95">
+          <span class="material-symbols-outlined">chat</span>
+        </button>
+      </div>
     </div>
   );
 }
